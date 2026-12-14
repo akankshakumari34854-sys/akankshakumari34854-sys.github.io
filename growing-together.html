@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growing Together — Parenting &amp; Child Development | Akanksha Kumari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cerulean: #0383A3;
+      --pacific: #4BAEC7;
+      --coral: #F28C8C;
+      --coral-deep: #DC6B6B;
+      --cream: #FFF8E1;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #16161A;
+      --muted: #52525E;
+      --border: #E5E0D6;
+      --max-w: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .back-link {
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .back-link:hover { border-color: var(--ink); }
+
+    .proj-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .proj-pills a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .proj-pills a.current {
+      background: var(--cerulean);
+      color: #fff;
+    }
+
+    .proj-pills a:not(.current):hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 64px;
+      background: linear-gradient(155deg, #E5F5F9 0%, #FFF8E1 60%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #D5EFF5;
+      color: #025E75;
+    }
+
+    .badge.coral { background: #FDE5E5; color: #B44848; }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.2vw, 3.4rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 58ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .meta-cell span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-cell strong { font-size: 0.92rem; color: var(--ink); }
+
+    .hero-phones {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mockup {
+      width: 192px;
+      padding: 6px;
+      border-radius: 26px;
+      background: #1B1B1F;
+      box-shadow: 0 22px 48px rgba(3, 131, 163, 0.16);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .mockup:hover { transform: translateY(-6px); }
+    .mockup img { border-radius: 20px; width: 100%; background: #fff; }
+    .mockup.offset { transform: translateY(22px); }
+    .mockup.offset:hover { transform: translateY(16px); }
+
+    /* Subnav */
+    .subnav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .subnav-inner {
+      display: flex;
+      gap: 24px;
+      padding: 14px 24px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      white-space: nowrap;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .subnav-inner a:hover { color: var(--cerulean); }
+
+    section { padding: 68px 0; }
+    section.alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-eyebrow {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--cerulean);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 14px;
+      line-height: 1.18;
+    }
+
+    .sec-intro {
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 34px;
+    }
+
+    /* HMW Banner */
+    .hmw-banner {
+      background: linear-gradient(125deg, var(--cerulean), #046883);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 40px;
+      margin-bottom: 34px;
+    }
+
+    .hmw-banner span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      margin-bottom: 8px;
+    }
+
+    .hmw-banner p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 1.35;
+    }
+
+    /* Double Diamond */
+    .diamond-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .d-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      border-top: 4px solid var(--cerulean);
+    }
+
+    .d-card.coral { border-top-color: var(--coral); }
+    .d-card h4 { font-size: 1rem; margin-bottom: 6px; }
+    .d-card p { font-size: 0.87rem; color: var(--muted); }
+
+    /* Cards & Tables */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    section.alt .card { background: var(--bg); }
+
+    .card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .bullet-list li { padding-left: 18px; position: relative; }
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      color: var(--cerulean);
+      font-weight: 800;
+    }
+
+    .persona-box {
+      background: var(--cream);
+      border: 1px solid #F3E5B8;
+      border-radius: 22px;
+      padding: 28px;
+      margin-top: 24px;
+    }
+
+    .persona-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .persona-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #EBDCA8;
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #EEF7F9;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* IA Architecture */
+    .ia-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ia-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+
+    .ia-col h4 {
+      color: var(--cerulean);
+      font-size: 0.98rem;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--pacific);
+    }
+
+    .ia-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Swatches & Moodboard */
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .swatch-color { height: 74px; border-bottom: 1px solid var(--border); }
+    .swatch-info { padding: 12px; font-size: 0.84rem; }
+    .swatch-info strong { display: block; color: var(--ink); }
+    .swatch-info span { color: var(--muted); font-family: monospace; font-size: 0.8rem; }
+
+    .mood-img-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.06);
+    }
+
+    /* Lo-Fi vs Hi-Fi Switcher */
+    .view-toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .toggle-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--cerulean);
+      color: #fff;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .compare-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .compare-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .compare-head h4 { font-size: 1rem; }
+    .compare-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--coral-deep);
+      background: #FDECEC;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .compare-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .compare-pair.single {
+      grid-template-columns: 1fr;
+      max-width: 210px;
+      margin: 0 auto;
+    }
+
+    .screen-slot {
+      text-align: center;
+      cursor: zoom-in;
+    }
+
+    .screen-slot img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid #E2E5E9;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .screen-slot:hover img { transform: scale(1.02); }
+    .slot-label {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .compare-note {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* SUS Section */
+    .sus-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .sus-score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .sus-chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .sample-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #FDECEC;
+      color: #B94848;
+      margin-bottom: 14px;
+    }
+
+    .next-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 34px;
+      background: #16161A;
+      color: #fff;
+      border-radius: 26px;
+    }
+
+    .next-link {
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: #B2433D;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 20, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 92vw; max-height: 90vh; text-align: center; }
+    .lightbox-inner img {
+      max-height: 82vh;
+      max-width: 90vw;
+      border-radius: 14px;
+      margin: 0 auto 12px;
+      background: #fff;
+    }
+    .lightbox-caption { color: #fff; font-size: 0.94rem; font-weight: 500; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .cards-2, .sus-layout { grid-template-columns: minmax(0, 1fr); }
+      .diamond-grid, .ia-grid { grid-template-columns: repeat(2, 1fr); }
+      .swatch-row { grid-template-columns: repeat(3, 1fr); }
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .proj-pills { display: none; }
+      .hero-phones { gap: 10px; }
+      .mockup { width: 148px; }
+      .diamond-grid, .ia-grid, .swatch-row { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="back-link">← Back to Portfolio</a>
+      <nav class="proj-pills">
+        <a href="healthtrack.html">01 · HealthTrack</a>
+        <a href="growing-together.html" class="current">02 · Growing Together</a>
+        <a href="safeguard.html">03 · SafeGuard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Case Study 02</span>
+          <span class="badge coral">Double Diamond UX · 0–8 Years</span>
+        </div>
+        <h1>Growing Together — Clear Guidance for Confident Parenting</h1>
+        <p class="hero-sub">
+          A research-led parenting and early childhood companion (ages 0–8) uniting developmental milestones, height &amp; weight growth tracking, daily practical tips, trusted experts, and supportive parent communities.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-cell">
+            <span>Process</span>
+            <strong>Double Diamond</strong>
+          </div>
+          <div class="meta-cell">
+            <span>Screens</span>
+            <strong>10 Lo-Fi + 10 Hi-Fi</strong>
+          </div>
+          <div class="meta-cell">
+            <span>Evaluation</span>
+            <strong>SUS 78.3 / 100</strong>
+          </div>
+          <div class="meta-cell">
+            <span>Context</span>
+            <strong>Urban &amp; Semi-Urban India</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-phones">
+        <div class="mockup" data-zoom="images/growing-together/hifi-home.png" data-cap="Growing Together Home — Greeting, Search, Quick Access &amp; Today’s Tip">
+          <img src="images/growing-together/hifi-home.png" alt="Growing Together Home UI" />
+        </div>
+        <div class="mockup offset" data-zoom="images/growing-together/hifi-milestones.png" data-cap="Developmental Milestones — Age Tabs (0–1, 1–3, 3–5, 5–8 yrs) &amp; Checklists">
+          <img src="images/growing-together/hifi-milestones.png" alt="Growing Together Milestones UI" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="subnav">
+    <div class="subnav-inner">
+      <a href="#discover">Discover &amp; Research</a>
+      <a href="#define">Define, Journey &amp; IA</a>
+      <a href="#identity">Mood Board &amp; System</a>
+      <a href="#wireframes">Lo-Fi → Hi-Fi Screens</a>
+      <a href="#testing">Usability &amp; SUS Score</a>
+    </div>
+  </div>
+
+  <!-- Discover -->
+  <section id="discover">
+    <div class="container">
+      <span class="sec-eyebrow">01 · Discover Phase</span>
+      <h2 class="sec-title">Replacing fragmented, conflicting parenting advice with calm clarity.</h2>
+      <p class="sec-intro">
+        Parents today bounce between well-meaning family elders, random YouTube clips, social media reels, and clinical checklists. Using the Double Diamond process, I explored both primary caregiver interviews and global/Indian public child-development frameworks.
+      </p>
+
+      <div class="hmw-banner">
+        <span>How Might We Statement</span>
+        <p>“How might we help first-time and working parents track their child’s growth and find trusted, age-appropriate guidance so they can parent with confidence?”</p>
+      </div>
+
+      <div class="diamond-grid">
+        <div class="d-card">
+          <h4>1. Discover</h4>
+          <p>Primary parent interviews, observation, secondary review (WHO, UNICEF, CDC, MWCD India) &amp; competitor analysis.</p>
+        </div>
+        <div class="d-card coral">
+          <h4>2. Define</h4>
+          <p>HMW framing, 5-stage User Journey, 4 core Design Goals, and a 5-tab Information Architecture.</p>
+        </div>
+        <div class="d-card">
+          <h4>3. Develop</h4>
+          <p>Visual mood board, calm colour system, and 10 greyscale Lo-Fi wireframes validating layout before styling.</p>
+        </div>
+        <div class="d-card coral">
+          <h4>4. Deliver</h4>
+          <p>10 polished Hi-Fi screens and think-aloud + SUS evaluation across 6 participants (avg. 78.3/100).</p>
+        </div>
+      </div>
+
+      <div class="cards-2">
+        <div class="card">
+          <h3>Primary Research Takeaways</h3>
+          <ul class="bullet-list">
+            <li>Semi-structured interviews &amp; observation with first-time and working parents plus informal caregivers.</li>
+            <li>Parents frequently rely on YouTube, social media, and elders — receiving conflicting advice that heightens anxiety.</li>
+            <li>Key concerns center on age-appropriate nutrition, newborn care, messy/outdoor play vs. infection worries, and balancing work.</li>
+            <li>Note: A 10-question Google Forms survey sprint (target 30–50 responses) was prepared to complement interview insights.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Secondary &amp; India Context Research</h3>
+          <ul class="bullet-list">
+            <li>Synthesized holistic pillars (Physical, Cognitive, Language, Social-Emotional) from <strong>WHO Nurturing Care</strong>, <strong>UNICEF Parenting</strong>, and <strong>CDC Milestone Tracker</strong>.</li>
+            <li>Aligned with Indian public initiatives: <strong>Poshan Bhi Padhaai Bhi</strong>, <strong>Navchetna (2024)</strong> for 0–3 yrs, and <strong>Aadharshila (2024)</strong> ECCE curriculum for 3–6 yrs.</li>
+            <li>Reviewed Parentune, BabyCenter, BabySparks &amp; Kinedu — identifying a gap for calm, culturally grounded, whole-family Indian support.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="persona-box">
+        <div class="persona-head">
+          <h3 style="font-size:1.3rem;">Illustrative Persona: Priya Sharma</h3>
+          <span class="persona-tag">30 yrs · Working Mother · Urban India · Child Age: 4 yrs</span>
+        </div>
+        <p style="color:var(--muted); font-size:0.94rem;">
+          <strong>Motivation:</strong> Wants her child to thrive while feeling confident in daily parenting choices. ·
+          <strong>Pain Points:</strong> Conflicting advice online vs. family, scarce time between work and home, uncertainty over developmental milestones, and judging credible sources. ·
+          <strong>Needs:</strong> Clear age-specific guidance, quick everyday activities, and reliable answers in one place.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Define & IA -->
+  <section id="define" class="alt">
+    <div class="container">
+      <span class="sec-eyebrow">02 · Define &amp; Information Architecture</span>
+      <h2 class="sec-title">Proposed User Journey &amp; App Structure</h2>
+      <p class="sec-intro">
+        Every feature maps directly to an emotional friction point — making sure charts never trigger unnecessary panic and community posts stay clearly separated from verified expert advice.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: 34px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>What They Think</th>
+              <th>Emotion</th>
+              <th>Growing Together Design Response</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 · Sign Up</strong></td>
+              <td>“I want advice that fits my child’s age.”</td>
+              <td>Curious</td>
+              <td>Short onboarding with a child profile set up in a few simple taps.</td>
+            </tr>
+            <tr>
+              <td><strong>02 · Track</strong></td>
+              <td>“Is my child growing as expected?”</td>
+              <td>Hopeful</td>
+              <td>Dual-line Height &amp; Weight chart paired with reassurance that every child grows at their own pace.</td>
+            </tr>
+            <tr>
+              <td><strong>03 · Learn</strong></td>
+              <td>“What should I expect at this age?”</td>
+              <td>Informed</td>
+              <td>Age-segmented milestones (0–1, 1–3, 3–5, 5–8 yrs) and scannable Daily Tips.</td>
+            </tr>
+            <tr>
+              <td><strong>04 · Get Support</strong></td>
+              <td>“I need a trusted answer quickly.”</td>
+              <td>Reassured</td>
+              <td>Consultation booking, video call, Ask a Question, and a 24/7 highlighted helpline card.</td>
+            </tr>
+            <tr>
+              <td><strong>05 · Connect</strong></td>
+              <td>“Other parents have been through this too.”</td>
+              <td>Supported</td>
+              <td>Separate Parents, Experts, and Stories tabs so peer advice is never confused with clinical care.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-bottom: 16px; font-size:1.25rem;">Five-Tab Information Architecture</h3>
+      <div class="ia-grid">
+        <div class="ia-col">
+          <h4>Home</h4>
+          <ul>
+            <li>Greeting &amp; Topic Search</li>
+            <li>Growth Journey Banner</li>
+            <li>4 Quick Access Tiles</li>
+            <li>Today’s Tip Card</li>
+            <li>Notification Bell</li>
+          </ul>
+        </div>
+        <div class="ia-col">
+          <h4>Track</h4>
+          <ul>
+            <li>Child Selector &amp; Edit</li>
+            <li>Height (cm) &amp; Weight (kg) Chart</li>
+            <li>Milestone Progress</li>
+            <li>Health Records</li>
+          </ul>
+        </div>
+        <div class="ia-col">
+          <h4>Learn</h4>
+          <ul>
+            <li>Milestones (0–1, 1–3, 3–5, 5–8)</li>
+            <li>Interactive Checklists</li>
+            <li>Daily Tips Filter Tabs</li>
+            <li>Expert Support &amp; Helpline</li>
+          </ul>
+        </div>
+        <div class="ia-col">
+          <h4>Community</h4>
+          <ul>
+            <li>Parents Posts &amp; Comments</li>
+            <li>Verified Experts Tab</li>
+            <li>Shared Parent Stories</li>
+          </ul>
+        </div>
+        <div class="ia-col">
+          <h4>Profile</h4>
+          <ul>
+            <li>Multi-Child Cards (+ Add)</li>
+            <li>Saved Tips &amp; Bookmarks</li>
+            <li>Booked Appointments</li>
+            <li>Settings &amp; Privacy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Identity & Mood Board -->
+  <section id="identity">
+    <div class="container">
+      <span class="sec-eyebrow">03 · Visual Language &amp; Mood Board</span>
+      <h2 class="sec-title">Warmth meets clinical trustworthiness.</h2>
+      <p class="sec-intro">
+        Pairing trustworthy Cerulean &amp; Pacific Blue with reassuring Coral Pink and warm Cream avoids sterile hospital coldness while preserving hierarchy. Click any colour swatch to copy its hex code.
+      </p>
+
+      <div class="swatch-row">
+        <div class="swatch-card" data-hex="#0383A3">
+          <div class="swatch-color" style="background:#0383A3;"></div>
+          <div class="swatch-info"><strong>Cerulean</strong><span>#0383A3</span></div>
+        </div>
+        <div class="swatch-card" data-hex="#4BAEC7">
+          <div class="swatch-color" style="background:#4BAEC7;"></div>
+          <div class="swatch-info"><strong>Pacific Blue</strong><span>#4BAEC7</span></div>
+        </div>
+        <div class="swatch-card" data-hex="#F28C8C">
+          <div class="swatch-color" style="background:#F28C8C;"></div>
+          <div class="swatch-info"><strong>Coral Pink</strong><span>#F28C8C</span></div>
+        </div>
+        <div class="swatch-card" data-hex="#FFF8E1">
+          <div class="swatch-color" style="background:#FFF8E1;"></div>
+          <div class="swatch-info"><strong>Cream</strong><span>#FFF8E1</span></div>
+        </div>
+        <div class="swatch-card" data-hex="#000000">
+          <div class="swatch-color" style="background:#000000;"></div>
+          <div class="swatch-info"><strong>Ink Black</strong><span>#000000</span></div>
+        </div>
+      </div>
+
+      <div class="mood-img-wrap" data-zoom="images/growing-together/moodboard.jpg" data-cap="Growing Together Mood Board — Imagery, Scenario, Colour Palette &amp; Typography (Playfair Display + Inter)">
+        <img src="images/growing-together/moodboard.jpg" alt="Growing Together Visual Mood Board" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Lo-Fi to Hi-Fi -->
+  <section id="wireframes" class="alt">
+    <div class="container">
+      <span class="sec-eyebrow">04 · Wireframes &amp; Final Screens</span>
+      <h2 class="sec-title">From greyscale wireframes to 10 high-fidelity screens.</h2>
+      <p class="sec-intro">
+        Greyscale Lo-Fi wireframes locked down layout rhythm and information hierarchy before introducing illustrations, photography, and colour-coded quick actions. Switch views below and click any screen to zoom.
+      </p>
+
+      <div class="view-toggle" role="tablist">
+        <button class="toggle-btn active" data-mode="both">Side-by-Side (Lo-Fi → Hi-Fi)</button>
+        <button class="toggle-btn" data-mode="hifi">Hi-Fi Final Only</button>
+        <button class="toggle-btn" data-mode="lofi">Lo-Fi Wireframes Only</button>
+      </div>
+
+      <div class="compare-grid" id="compareGrid">
+        <div class="compare-card">
+          <div class="compare-head"><h4>Splash Screen</h4><span class="compare-num">01</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-splash.png" data-cap="01 · Splash (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-splash.png" alt="Splash Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-splash.png" data-cap="01 · Splash (Hi-Fi Screen)"><img src="images/growing-together/hifi-splash.png" alt="Splash Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Evolved into warm mother-child illustration, wavy Cerulean footer, and primary CTA.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Onboarding</h4><span class="compare-num">02</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-onboarding.png" data-cap="02 · Onboarding (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-onboarding.png" alt="Onboarding Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-onboarding.png" data-cap="02 · Onboarding (Hi-Fi Screen)"><img src="images/growing-together/hifi-onboarding.png" alt="Onboarding Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Gentle family scene + clear “Get Started” and “Sign In” hierarchy.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Home Dashboard</h4><span class="compare-num">03</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-home.png" data-cap="03 · Home (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-home.png" alt="Home Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-home.png" data-cap="03 · Home (Hi-Fi Screen)"><img src="images/growing-together/hifi-home.png" alt="Home Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Colour-coded Quick Access tiles and a highlighted soft-coral Today’s Tip card.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Milestones</h4><span class="compare-num">04</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-milestones.png" data-cap="04 · Milestones (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-milestones.png" alt="Milestones Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-milestones.png" data-cap="04 · Milestones (Hi-Fi Screen)"><img src="images/growing-together/hifi-milestones.png" alt="Milestones Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Age-group pills (0–8 yrs), interactive checkmarks, and an encouraging coral praise card.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Growth Tracker</h4><span class="compare-num">05</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-growth.png" data-cap="05 · Growth Tracker (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-growth.png" alt="Growth Tracker Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-growth.png" data-cap="05 · Growth Tracker (Hi-Fi Screen)"><img src="images/growing-together/hifi-growth.png" alt="Growth Tracker Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Child photo header paired with dual-line Height (Cerulean) &amp; Weight (Coral) trends.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Daily Tips</h4><span class="compare-num">06</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-tips.png" data-cap="06 · Daily Tips (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-tips.png" alt="Daily Tips Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-tips.png" data-cap="06 · Daily Tips (Hi-Fi Screen)"><img src="images/growing-together/hifi-tips.png" alt="Daily Tips Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Category filter pills (All, Health, Nutrition, Sleep) with scannable imagery.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Expert Support</h4><span class="compare-num">07</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-expert.png" data-cap="07 · Expert Support (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-expert.png" alt="Expert Support Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-expert.png" data-cap="07 · Expert Support (Hi-Fi Screen)"><img src="images/growing-together/hifi-expert.png" alt="Expert Support Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Doctor illustration builds trust; urgent helpline 1800-123-4567 sits in a warm banner.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Community</h4><span class="compare-num">08</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-community.png" data-cap="08 · Community (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-community.png" alt="Community Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-community.png" data-cap="08 · Community (Hi-Fi Screen)"><img src="images/growing-together/hifi-community.png" alt="Community Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Structured tabs (Parents, Experts, Stories) to keep peer discussions well-bounded.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Notifications</h4><span class="compare-num">09</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-notifications.png" data-cap="09 · Notifications (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-notifications.png" alt="Notifications Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-notifications.png" data-cap="09 · Notifications (Hi-Fi Screen)"><img src="images/growing-together/hifi-notifications.png" alt="Notifications Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Distinct colour-coded icons distinguish Tips, Milestone Reminders, and Updates.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-head"><h4>Profile &amp; Settings</h4><span class="compare-num">10</span></div>
+          <div class="compare-pair">
+            <div class="screen-slot lofi-slot" data-zoom="images/growing-together/lofi-profile.png" data-cap="10 · Profile (Lo-Fi Wireframe)"><img src="images/growing-together/lofi-profile.png" alt="Profile Lo-Fi" /><span class="slot-label">Lo-Fi</span></div>
+            <div class="screen-slot hifi-slot" data-zoom="images/growing-together/hifi-profile.png" data-cap="10 · Profile (Hi-Fi Screen)"><img src="images/growing-together/hifi-profile.png" alt="Profile Hi-Fi" /><span class="slot-label">Hi-Fi</span></div>
+          </div>
+          <p class="compare-note">Multi-child switcher card, saved tips count, booked consultations &amp; quick controls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testing & SUS -->
+  <section id="testing">
+    <div class="container">
+      <span class="sec-eyebrow">05 · Usability Testing &amp; SUS Score</span>
+      <h2 class="sec-title">Evaluated with Think-Aloud sessions &amp; System Usability Scale.</h2>
+      <p class="sec-intro">
+        Six parents and caregivers (children aged 0–8) completed 5 core tasks — locating age milestones, reading the height/weight growth chart, finding a sleep tip, booking an expert consultation, and finding a community tantrum post — using Think-Aloud protocol followed by the 10-item SUS questionnaire.
+      </p>
+
+      <div class="sus-layout" style="margin-bottom:36px;">
+        <div class="sus-score-card">
+          <span class="sample-pill">Prototype Study · 6 Participants</span>
+          <svg width="170" height="170" viewBox="0 0 170 170" aria-label="78.3 out of 100 SUS Score Donut">
+            <circle cx="85" cy="85" r="68" fill="none" stroke="#FBE3E3" stroke-width="18"></circle>
+            <circle cx="85" cy="85" r="68" fill="none" stroke="#0383A3" stroke-width="18"
+              stroke-dasharray="427.25" stroke-dashoffset="92.7" stroke-linecap="round"
+              transform="rotate(-90 85 85)"></circle>
+            <text x="85" y="84" text-anchor="middle" font-family="Playfair Display, serif" font-size="34" font-weight="700" fill="#0383A3">78.3</text>
+            <text x="85" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#52525E">out of 100</text>
+          </svg>
+          <p style="margin-top:14px; font-weight:600; color:var(--ink);">Above the 68 SUS Benchmark</p>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Range: 75 – 80 · Indicates good usability</p>
+        </div>
+
+        <div class="sus-chart-card">
+          <h3 style="font-family:'Inter',sans-serif; font-size:1.08rem; margin-bottom:16px;">Individual Participant Scores (P1 – P6)</h3>
+          <svg viewBox="0 0 540 240" style="width:100%; height:auto;" aria-label="SUS Score per Participant Chart">
+            <!-- grid lines -->
+            <line x1="45" y1="20" x2="520" y2="20" stroke="#E5E7EB" />
+            <line x1="45" y1="60" x2="520" y2="60" stroke="#E5E7EB" />
+            <line x1="45" y1="100" x2="520" y2="100" stroke="#E5E7EB" />
+            <line x1="45" y1="140" x2="520" y2="140" stroke="#E5E7EB" />
+            <line x1="45" y1="180" x2="520" y2="180" stroke="#CBD5E1" />
+            <text x="35" y="24" text-anchor="end" font-size="11" fill="#64748B">100</text>
+            <text x="35" y="64" text-anchor="end" font-size="11" fill="#64748B">80</text>
+            <text x="35" y="104" text-anchor="end" font-size="11" fill="#64748B">60</text>
+            <text x="35" y="144" text-anchor="end" font-size="11" fill="#64748B">40</text>
+            <text x="35" y="184" text-anchor="end" font-size="11" fill="#64748B">0</text>
+            <!-- bars: height = score * 1.6 from y=180 -->
+            <rect x="75" y="56" width="44" height="124" rx="8" fill="#4BAEC7" />
+            <text x="97" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#16161A">77.5</text>
+            <text x="97" y="204" text-anchor="middle" font-size="12" fill="#52525E">P1</text>
+
+            <rect x="150" y="52" width="44" height="128" rx="8" fill="#4BAEC7" />
+            <text x="172" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#16161A">80</text>
+            <text x="172" y="204" text-anchor="middle" font-size="12" fill="#52525E">P2</text>
+
+            <rect x="225" y="60" width="44" height="120" rx="8" fill="#4BAEC7" />
+            <text x="247" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#16161A">75</text>
+            <text x="247" y="204" text-anchor="middle" font-size="12" fill="#52525E">P3</text>
+
+            <rect x="300" y="56" width="44" height="124" rx="8" fill="#4BAEC7" />
+            <text x="322" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#16161A">77.5</text>
+            <text x="322" y="204" text-anchor="middle" font-size="12" fill="#52525E">P4</text>
+
+            <rect x="375" y="52" width="44" height="128" rx="8" fill="#4BAEC7" />
+            <text x="397" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#16161A">80</text>
+            <text x="397" y="204" text-anchor="middle" font-size="12" fill="#52525E">P5</text>
+
+            <rect x="450" y="52" width="44" height="128" rx="8" fill="#4BAEC7" />
+            <text x="472" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#16161A">80</text>
+            <text x="472" y="204" text-anchor="middle" font-size="12" fill="#52525E">P6</text>
+
+            <!-- dashed benchmark line at 68 => y = 180 - 68*1.6 = 71.2 -->
+            <line x1="45" y1="71" x2="520" y2="71" stroke="#F28C8C" stroke-width="2.5" stroke-dasharray="6 5" />
+            <text x="282" y="228" text-anchor="middle" font-size="11" fill="#64748B">Dashed coral line = Common SUS Benchmark (68)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="next-bar">
+        <div>
+          <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:#94A3B8; display:block; margin-bottom:4px;">Next Case Study</span>
+          <strong style="font-size:1.35rem; font-family:'Playfair Display', serif;">03 · SafeGuard — Women’s Personal Safety Companion</strong>
+        </div>
+        <a href="safeguard.html" class="next-link">Read SafeGuard →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <a href="index.html">← Return to Akanksha Kumari’s Portfolio</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <button class="lightbox-close" id="lbClose" aria-label="Close">×</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-caption" id="lbCap"></div>
+    </div>
+  </div>
+
+  <script>
+    // Lo-Fi / Hi-Fi mode switcher
+    const toggleBtns = document.querySelectorAll('.toggle-btn');
+    const lofiSlots = document.querySelectorAll('.lofi-slot');
+    const hifiSlots = document.querySelectorAll('.hifi-slot');
+    const pairs = document.querySelectorAll('.compare-pair');
+
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        if (mode === 'both') {
+          lofiSlots.forEach(s => s.style.display = 'block');
+          hifiSlots.forEach(s => s.style.display = 'block');
+          pairs.forEach(p => p.classList.remove('single'));
+        } else if (mode === 'hifi') {
+          lofiSlots.forEach(s => s.style.display = 'none');
+          hifiSlots.forEach(s => s.style.display = 'block');
+          pairs.forEach(p => p.classList.add('single'));
+        } else {
+          lofiSlots.forEach(s => s.style.display = 'block');
+          hifiSlots.forEach(s => s.style.display = 'none');
+          pairs.forEach(p => p.classList.add('single'));
+        }
+      });
+    });
+
+    // Copy hex swatches
+    document.querySelectorAll('.swatch-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const hex = card.dataset.hex;
+        navigator.clipboard?.writeText(hex);
+        const span = card.querySelector('span');
+        const old = span.textContent;
+        span.textContent = 'Copied ' + hex;
+        setTimeout(() => { span.textContent = old; }, 1300);
+      });
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      el.addEventListener('click', () => {
+        lbImg.src = el.getAttribute('data-zoom');
+        lbCap.innerHTML = el.getAttribute('data-cap') || '';
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>

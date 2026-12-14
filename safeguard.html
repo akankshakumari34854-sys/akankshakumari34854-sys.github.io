@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeGuard — Women’s Personal Safety Companion | Akanksha Kumari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #B2433D;
+      --lilac: #F3EBF4;
+      --safe-green: #5DBE6E;
+      --amber: #F9A825;
+      --route-blue: #42A5F5;
+      --dark: #1A1A1A;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --muted: #52525E;
+      --border: #E5E0DC;
+      --max-w: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .back-link {
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .back-link:hover { border-color: var(--dark); }
+
+    .proj-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .proj-pills a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .proj-pills a.current {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .proj-pills a:not(.current):hover {
+      background: var(--surface);
+      color: var(--dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 64px;
+      background: linear-gradient(155deg, #FBF0EF 0%, #F3EBF4 55%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #FBE4E3;
+      color: #8F2E29;
+    }
+
+    .badge.lilac { background: #E9DCF0; color: #5C3273; }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 58ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .meta-cell span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-cell strong { font-size: 0.92rem; color: var(--dark); }
+
+    .hero-phones {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mockup {
+      width: 192px;
+      padding: 6px;
+      border-radius: 26px;
+      background: #1B1B1F;
+      box-shadow: 0 22px 48px rgba(178, 67, 61, 0.16);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .mockup:hover { transform: translateY(-6px); }
+    .mockup img { border-radius: 20px; width: 100%; background: #fff; }
+    .mockup.offset { transform: translateY(22px); }
+    .mockup.offset:hover { transform: translateY(16px); }
+
+    /* Subnav */
+    .subnav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .subnav-inner {
+      display: flex;
+      gap: 24px;
+      padding: 14px 24px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      white-space: nowrap;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .subnav-inner a:hover { color: var(--crimson); }
+
+    section { padding: 68px 0; }
+    section.alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-eyebrow {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 14px;
+      line-height: 1.18;
+    }
+
+    .sec-intro {
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 34px;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+    }
+
+    section.alt .card { background: var(--bg); }
+
+    .card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* Survey Stats Bars */
+    .survey-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      margin-top: 26px;
+    }
+
+    .stat-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 62px;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: #F1ECEA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--crimson), #D9655E);
+    }
+
+    .bar-pct {
+      font-weight: 700;
+      text-align: right;
+      color: var(--dark);
+    }
+
+    /* Personas */
+    .persona-sheet {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      cursor: zoom-in;
+      background: #fff;
+    }
+
+    .persona-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .persona-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .persona-sub {
+      font-size: 0.86rem;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .quote-pill {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--lilac);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #3F274D;
+    }
+
+    /* IA & Fake Call Flow */
+    .ia-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: zoom-in;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.05);
+    }
+
+    .steps-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      border-top: 4px solid var(--crimson);
+    }
+
+    .step-card span {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--crimson);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step-card h4 { font-size: 0.98rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Swatches & Type */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .swatch {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .swatch-box { height: 58px; border-bottom: 1px solid var(--border); }
+    .swatch-meta { padding: 10px 6px; font-size: 0.76rem; }
+    .swatch-meta strong { display: block; color: var(--dark); }
+    .swatch-meta span { color: var(--muted); font-family: monospace; }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .type-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    /* Screens Gallery */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 24px;
+    }
+
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .screen-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.08);
+    }
+
+    .screen-card.hidden { display: none; }
+
+    .screen-card img {
+      width: 100%;
+      max-width: 185px;
+      border-radius: 16px;
+      border: 1px solid #E5E7EB;
+      margin-bottom: 12px;
+    }
+
+    .screen-title { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+    .screen-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+    .next-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 34px;
+      background: #16161A;
+      color: #fff;
+      border-radius: 26px;
+    }
+
+    .next-link {
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: #0066E6;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 20, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 92vw; max-height: 90vh; text-align: center; }
+    .lightbox-inner img {
+      max-height: 82vh;
+      max-width: 90vw;
+      border-radius: 14px;
+      margin: 0 auto 12px;
+      background: #fff;
+    }
+    .lightbox-caption { color: #fff; font-size: 0.94rem; font-weight: 500; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .cards-2 { grid-template-columns: minmax(0, 1fr); }
+      .steps-5 { grid-template-columns: repeat(2, 1fr); }
+      .swatch-grid { grid-template-columns: repeat(4, 1fr); }
+      .type-row { grid-template-columns: repeat(2, 1fr); }
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    @media (max-width: 600px) {
+      .proj-pills { display: none; }
+      .hero-phones { gap: 10px; }
+      .mockup { width: 148px; }
+      .steps-5, .type-row { grid-template-columns: 1fr; }
+      .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="back-link">← Back to Portfolio</a>
+      <nav class="proj-pills">
+        <a href="healthtrack.html">01 · HealthTrack</a>
+        <a href="growing-together.html">02 · Growing Together</a>
+        <a href="safeguard.html" class="current">03 · SafeGuard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Case Study 03</span>
+          <span class="badge lilac">Interactive Systems for Social Needs</span>
+        </div>
+        <h1>SafeGuard — Women’s Personal Safety &amp; Emergency Companion</h1>
+        <p class="hero-sub">
+          Helping women aged 18–40 navigate cities safely and trigger help within seconds. SafeGuard unites one-tap SOS alerts, live location sharing, well-lit route guidance, discreet Fake Call simulation, and emergency helplines.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-cell">
+            <span>Target Group</span>
+            <strong>Women (18–40 yrs)</strong>
+          </div>
+          <div class="meta-cell">
+            <span>Focus</span>
+            <strong>Rapid Crisis UX</strong>
+          </div>
+          <div class="meta-cell">
+            <span>Flows</span>
+            <strong>SOS, Routes, Fake Call</strong>
+          </div>
+          <div class="meta-cell">
+            <span>Tools</span>
+            <strong>Figma, Research Surveys</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-phones">
+        <div class="mockup" data-zoom="images/safeguard/home.png" data-cap="SafeGuard Home — Emergency SOS &amp; High-Contrast Colour-Coded Quick Actions">
+          <img src="images/safeguard/home.png" alt="SafeGuard Home UI" />
+        </div>
+        <div class="mockup offset" data-zoom="images/safeguard/safe-routes.png" data-cap="Safe Routes — Recommended Safest Route via Well-Lit, CCTV-Monitored Streets">
+          <img src="images/safeguard/safe-routes.png" alt="SafeGuard Safe Routes UI" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="subnav">
+    <div class="subnav-inner">
+      <a href="#problem">Problem &amp; Surveys</a>
+      <a href="#personas">User Personas</a>
+      <a href="#architecture">IA &amp; Fake Call Flow</a>
+      <a href="#design-system">Colour &amp; Typography</a>
+      <a href="#screens">Final UI Screens</a>
+    </div>
+  </div>
+
+  <!-- Problem & Surveys -->
+  <section id="problem">
+    <div class="container">
+      <span class="sec-eyebrow">01 · Problem &amp; Survey Insights</span>
+      <h2 class="sec-title">Designing for seconds, not minutes, under stress.</h2>
+      <p class="sec-intro">
+        Existing safety solutions are often slow, buried behind menus, or intimidating to trigger discreetly. SafeGuard places the most critical emergency actions in large, colour-coded touch targets on the very first screen.
+      </p>
+
+      <div class="cards-2">
+        <div class="card">
+          <h3>What &amp; Why</h3>
+          <p style="color:var(--muted); margin-bottom:12px;">
+            <strong>What:</strong> Helping women aged 18–40 navigate urban transit and public spaces safely while enabling immediate access to emergency help.
+          </p>
+          <p style="color:var(--muted);">
+            <strong>Why:</strong> Road and night-time transit safety remain major barriers in cities. Women need real-time SOS alerts, live location sharing, safe-route visibility, and trusted contacts in one reliable interface.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Core Design Rationale</h3>
+          <p style="color:var(--muted); margin-bottom:12px;">
+            When a user feels threatened, cognitive load spikes and fine motor accuracy drops.
+          </p>
+          <p style="color:var(--dark); font-weight:600;">
+            SafeGuard uses high-contrast crimson SOS blocks, plain labels, generous tap targets, discreet exit tools (Fake Call), and a consistent 5-tab bottom navigation bar.
+          </p>
+        </div>
+      </div>
+
+      <div class="survey-panel">
+        <h3 style="font-family:'Inter',sans-serif; font-size:1.15rem;">Primary Survey Findings</h3>
+        <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">
+          Key barriers to reporting and safety tool adoption identified in user survey responses:
+        </p>
+
+        <div class="stat-bars">
+          <div class="bar-row">
+            <span>Never used safety apps</span>
+            <div class="bar-track"><div class="bar-fill" style="width:80%;"></div></div>
+            <span class="bar-pct">80%</span>
+          </div>
+          <div class="bar-row">
+            <span>Experienced harassment</span>
+            <div class="bar-track"><div class="bar-fill" style="width:70%;"></div></div>
+            <span class="bar-pct">70%</span>
+          </div>
+          <div class="bar-row">
+            <span>Feel unsafe traveling at night</span>
+            <div class="bar-track"><div class="bar-fill" style="width:55%;"></div></div>
+            <span class="bar-pct">55%</span>
+          </div>
+          <div class="bar-row">
+            <span>Uncomfortable reporting</span>
+            <div class="bar-track"><div class="bar-fill" style="width:47.5%;"></div></div>
+            <span class="bar-pct">47.5%</span>
+          </div>
+          <div class="bar-row">
+            <span>Fear of retaliation</span>
+            <div class="bar-track"><div class="bar-fill" style="width:42.9%;"></div></div>
+            <span class="bar-pct">42.9%</span>
+          </div>
+          <div class="bar-row">
+            <span>Unsafe in public transport</span>
+            <div class="bar-track"><div class="bar-fill" style="width:40%;"></div></div>
+            <span class="bar-pct">40%</span>
+          </div>
+          <div class="bar-row">
+            <span>Shame / embarrassment</span>
+            <div class="bar-track"><div class="bar-fill" style="width:28.6%;"></div></div>
+            <span class="bar-pct">28.6%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personas -->
+  <section id="personas" class="alt">
+    <div class="container">
+      <span class="sec-eyebrow">02 · User Personas</span>
+      <h2 class="sec-title">Who we designed SafeGuard for.</h2>
+      <p class="sec-intro">
+        Two primary personas capture distinct daily routines across college commuting and late-hour corporate travel. Click the persona board to zoom.
+      </p>
+
+      <div class="persona-sheet" data-zoom="images/safeguard/personas.png" data-cap="User Personas — Riya Verma (College Student) &amp; Neha Singh (Office Employee)">
+        <img src="images/safeguard/personas.png" alt="Riya Verma and Neha Singh Personas" />
+      </div>
+
+      <div class="cards-2">
+        <div class="persona-card">
+          <h4>Riya Verma</h4>
+          <div class="persona-sub">20 yrs · College Student · Urban City · High Smartphone Proficiency</div>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            <strong>Goals:</strong> Travel safely to college, alert contacts rapidly, learn women’s safety rights.<br />
+            <strong>Pain Points:</strong> Fear of harassment on commutes, unsafe night public transport, lack of immediate emergency support.<br />
+            <strong>Needs:</strong> One-tap SOS with live location, safe-route navigation, and helpline awareness.
+          </p>
+          <div class="quote-pill">“I want to travel freely without feeling unsafe.”</div>
+        </div>
+
+        <div class="persona-card">
+          <h4>Neha Singh</h4>
+          <div class="persona-sub">32 yrs · Office Employee · Metro City · Moderate Smartphone Proficiency</div>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            <strong>Goals:</strong> Stay safe during late work commutes, balance career and personal safety, access legal/emergency aid.<br />
+            <strong>Pain Points:</strong> Traveling alone at night, workplace harassment concerns, limited time to search safety resources.<br />
+            <strong>Needs:</strong> Quick emergency alerts, workplace safety awareness, nearby police &amp; helpline access.
+          </p>
+          <div class="quote-pill">“Safety gives me confidence to focus on my career.”</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Information Architecture & Fake Call Flow -->
+  <section id="architecture">
+    <div class="container">
+      <span class="sec-eyebrow">03 · Information Architecture &amp; Key User Flow</span>
+      <h2 class="sec-title">Zero-friction architecture &amp; discreet Fake Call escape flow.</h2>
+      <p class="sec-intro">
+        Everything radiates from the App Home Screen: Emergency SOS at top priority, 4 Quick Actions (Share Location, Safe Routes, Emergency Contacts, Fake Call), Safety Tips, and Resources &amp; Help.
+      </p>
+
+      <div class="ia-frame" data-zoom="images/safeguard/ia-diagram.png" data-cap="SafeGuard Complete App Information Architecture &amp; Sub-Flows">
+        <img src="images/safeguard/ia-diagram.png" alt="SafeGuard Information Architecture Diagram" />
+      </div>
+
+      <h3 style="font-size:1.3rem; margin-bottom:16px;">Fake Call Discreet Simulation Flow (5 Steps)</h3>
+      <div class="steps-5">
+        <div class="step-card">
+          <span>STEP 01 · ENTRY</span>
+          <h4>Trigger Entry</h4>
+          <p>User taps “Fake Call” directly from Home Quick Actions.</p>
+        </div>
+        <div class="step-card">
+          <span>STEP 02 · CONFIG</span>
+          <h4>Configure Call</h4>
+          <p>Choose caller name (“Mom”), delay (Immediate / 20s / 1m / 4m), ringtone &amp; vibration.</p>
+        </div>
+        <div class="step-card">
+          <span>STEP 03 · ACTION</span>
+          <h4>Arm Call</h4>
+          <p>User taps “Trigger Fake Call” and puts phone in pocket or hand.</p>
+        </div>
+        <div class="step-card">
+          <span>STEP 04 · SIMULATE</span>
+          <h4>OS Incoming Call</h4>
+          <p>After the chosen delay, a realistic full-screen incoming call rings on screen.</p>
+        </div>
+        <div class="step-card">
+          <span>STEP 05 · EXIT</span>
+          <h4>Discreet Exit</h4>
+          <p>User answers or declines to smoothly leave an uncomfortable situation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design System -->
+  <section id="design-system" class="alt">
+    <div class="container">
+      <span class="sec-eyebrow">04 · Design System</span>
+      <h2 class="sec-title">Semantic Colour Tokens &amp; Type Hierarchy</h2>
+      <p class="sec-intro">
+        Colours carry immediate semantic urgency: Crimson signals SOS emergency, Emerald indicates verified safe paths and sent alerts, Amber flags moderate routes/delays, and soft Lilac keeps informational chrome calm. Click any swatch to copy.
+      </p>
+
+      <div class="swatch-grid">
+        <div class="swatch" data-hex="#B2433D"><div class="swatch-box" style="background:#B2433D;"></div><div class="swatch-meta"><strong>SOS Crimson</strong><span>#B2433D</span></div></div>
+        <div class="swatch" data-hex="#F3EBF4"><div class="swatch-box" style="background:#F3EBF4;"></div><div class="swatch-meta"><strong>Soft Lilac</strong><span>#F3EBF4</span></div></div>
+        <div class="swatch" data-hex="#F5F5F5"><div class="swatch-box" style="background:#F5F5F5;"></div><div class="swatch-meta"><strong>Neutral BG</strong><span>#F5F5F5</span></div></div>
+        <div class="swatch" data-hex="#5DBE6E"><div class="swatch-box" style="background:#5DBE6E;"></div><div class="swatch-meta"><strong>Safe Green</strong><span>#5DBE6E</span></div></div>
+        <div class="swatch" data-hex="#1A1A1A"><div class="swatch-box" style="background:#1A1A1A;"></div><div class="swatch-meta"><strong>Ink Dark</strong><span>#1A1A1A</span></div></div>
+        <div class="swatch" data-hex="#F9A825"><div class="swatch-box" style="background:#F9A825;"></div><div class="swatch-meta"><strong>Alert Amber</strong><span>#F9A825</span></div></div>
+        <div class="swatch" data-hex="#42A5F5"><div class="swatch-box" style="background:#42A5F5;"></div><div class="swatch-meta"><strong>Route Blue</strong><span>#42A5F5</span></div></div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-card">
+          <div style="font-size:1.35rem; font-weight:700; margin-bottom:4px;">Headings (H1/H2)</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Bold · 20px – 24px</div>
+        </div>
+        <div class="type-card">
+          <div style="font-size:1.05rem; font-weight:600; margin-bottom:4px;">Subheadings</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Semi-Bold · 16px</div>
+        </div>
+        <div class="type-card">
+          <div style="font-size:0.95rem; font-weight:400; margin-bottom:4px;">Body Text</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Regular · 14px</div>
+        </div>
+        <div class="type-card">
+          <div style="font-size:0.82rem; font-weight:400; margin-bottom:4px;">Caption / Small</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Regular · 12px</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI Screens -->
+  <section id="screens">
+    <div class="container">
+      <span class="sec-eyebrow">05 · High-Fidelity Interface</span>
+      <h2 class="sec-title">All 10 Mobile Safety Screens</h2>
+      <p class="sec-intro">Filter by scenario and click any screen to inspect full details.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Screens (10)</button>
+        <button class="filter-btn" data-filter="sos">SOS, Location &amp; Safe Routes</button>
+        <button class="filter-btn" data-filter="contacts">Trusted Contacts</button>
+        <button class="filter-btn" data-filter="fakecall">Fake Call Simulation</button>
+        <button class="filter-btn" data-filter="resources">Resources &amp; Settings</button>
+      </div>
+
+      <div class="screens-grid">
+        <div class="screen-card" data-cat="sos" data-zoom="images/safeguard/home.png" data-cap="Home Dashboard — Emergency SOS, Quick Actions &amp; Safety Tips">
+          <img src="images/safeguard/home.png" alt="SafeGuard Home Screen" />
+          <div class="screen-title">Home Dashboard</div>
+          <div class="screen-sub">Immediate block actions</div>
+        </div>
+        <div class="screen-card" data-cat="sos" data-zoom="images/safeguard/home-sos-sent.png" data-cap="SOS Triggered — Confirmation Banner: Emergency alert sent to your contacts!">
+          <img src="images/safeguard/home-sos-sent.png" alt="Emergency Alert Sent Banner" />
+          <div class="screen-title">SOS Alert Sent</div>
+          <div class="screen-sub">Instant confirmation toast</div>
+        </div>
+        <div class="screen-card" data-cat="sos" data-zoom="images/safeguard/location.png" data-cap="Location Sharing — Live Coordinates, Contact Toggles &amp; Duration Selector">
+          <img src="images/safeguard/location.png" alt="Live Location Sharing Screen" />
+          <div class="screen-title">Location Sharing</div>
+          <div class="screen-sub">30 min / 1 hr / 2 hr timed link</div>
+        </div>
+        <div class="screen-card" data-cat="sos" data-zoom="images/safeguard/safe-routes.png" data-cap="Safe Routes — Compares Safest (Well-Lit + CCTV), Moderate &amp; Fastest Paths">
+          <img src="images/safeguard/safe-routes.png" alt="Safe Routes Navigation Screen" />
+          <div class="screen-title">Safe Routes</div>
+          <div class="screen-sub">Safety-first navigation</div>
+        </div>
+
+        <div class="screen-card" data-cat="contacts" data-zoom="images/safeguard/contacts.png" data-cap="Emergency Contacts — Primary Trusted Contact List">
+          <img src="images/safeguard/contacts.png" alt="Emergency Contacts Screen" />
+          <div class="screen-title">Emergency Contacts</div>
+          <div class="screen-sub">Quick primary badge</div>
+        </div>
+        <div class="screen-card" data-cat="contacts" data-zoom="images/safeguard/add-contact.png" data-cap="Add Emergency Contact — Name, Phone, Relationship &amp; Primary Option">
+          <img src="images/safeguard/add-contact.png" alt="Add Emergency Contact Form" />
+          <div class="screen-title">Add Contact Form</div>
+          <div class="screen-sub">Colleague / Friend / Partner</div>
+        </div>
+
+        <div class="screen-card" data-cat="fakecall" data-zoom="images/safeguard/fake-call-settings.png" data-cap="Fake Call Configuration — Caller Name, Delay, Urgent Ringtone &amp; Vibration">
+          <img src="images/safeguard/fake-call-settings.png" alt="Fake Call Settings Screen" />
+          <div class="screen-title">Fake Call Setup</div>
+          <div class="screen-sub">Custom caller &amp; delay</div>
+        </div>
+        <div class="screen-card" data-cat="fakecall" data-zoom="images/safeguard/fake-call-ringing.png" data-cap="Simulated Incoming Call Screen — Realistic Full-Screen OS Call UI">
+          <img src="images/safeguard/fake-call-ringing.png" alt="Fake Incoming Call Screen" />
+          <div class="screen-title">Simulated Call UI</div>
+          <div class="screen-sub">Discreet situation exit</div>
+        </div>
+
+        <div class="screen-card" data-cat="resources" data-zoom="images/safeguard/resources.png" data-cap="Resources &amp; Help — 911, Women’s Helpline, Crisis Support &amp; Safe Spaces">
+          <img src="images/safeguard/resources.png" alt="Resources and Help Screen" />
+          <div class="screen-title">Resources &amp; Helplines</div>
+          <div class="screen-sub">Hotlines, rights &amp; nearby aid</div>
+        </div>
+        <div class="screen-card" data-cat="resources" data-zoom="images/safeguard/settings.png" data-cap="Settings — Profile, Notifications, Location Services &amp; Privacy">
+          <img src="images/safeguard/settings.png" alt="Settings Screen" />
+          <div class="screen-title">App Settings</div>
+          <div class="screen-sub">Privacy &amp; permissions</div>
+        </div>
+      </div>
+
+      <div class="next-bar" style="margin-top:52px;">
+        <div>
+          <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:#94A3B8; display:block; margin-bottom:4px;">Back to Overview or Cycle Case Studies</span>
+          <strong style="font-size:1.35rem; font-family:'Playfair Display', serif;">01 · HealthTrack — AI Health &amp; Cooking Assistant</strong>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="healthtrack.html" class="next-link">View HealthTrack →</a>
+          <a href="index.html" class="next-link" style="background:#334155;">Portfolio Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <a href="index.html">← Return to Akanksha Kumari’s Portfolio</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <button class="lightbox-close" id="lbClose" aria-label="Close">×</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-caption" id="lbCap"></div>
+    </div>
+  </div>
+
+  <script>
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const screenCards = document.querySelectorAll('.screen-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        screenCards.forEach(card => {
+          card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // Copy hex swatches
+    document.querySelectorAll('.swatch').forEach(card => {
+      card.addEventListener('click', () => {
+        const hex = card.dataset.hex;
+        navigator.clipboard?.writeText(hex);
+        const span = card.querySelector('span');
+        const old = span.textContent;
+        span.textContent = 'Copied!';
+        setTimeout(() => { span.textContent = old; }, 1200);
+      });
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      el.addEventListener('click', () => {
+        lbImg.src = el.getAttribute('data-zoom');
+        lbCap.innerHTML = el.getAttribute('data-cap') || '';
+        lb.classList.add('open');
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>
